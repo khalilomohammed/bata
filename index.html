@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f0f4">
+<title>حكايتنا | فاطمة ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f5f0f4;
+  --paper: #fffdfd;
+  --wine: #65415f;
+  --wine-dark: #39263f;
+  --rose: #c49baa;
+  --rose-light: #f0e5ed;
+  --gold: #c2a16b;
+  --text: #302633;
+  --muted: #827487;
+  --green: #71877d;
+  --shadow: 0 15px 40px rgba(57,38,63,.09);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Tajawal', sans-serif;
+  background:
+    radial-gradient(ellipse at top right, #eee0ed, transparent 45%),
+    linear-gradient(180deg,#f8f3f8,#f4eff3);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.9;
+}
+
+button { font-family: inherit; cursor: pointer; }
+
+body::before {
+  content: "";
+  position: fixed;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: rgba(196,155,170,.12);
+  top: -120px;
+  right: -100px;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(194,161,107,.10);
+  bottom: 60px;
+  left: -130px;
+  pointer-events: none;
+}
+
+/* شاشة الدخول */
+#login {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background:
+    radial-gradient(circle at 15% 20%,#aa8aa7,transparent 35%),
+    linear-gradient(145deg,#302139,#65415f 60%,#94728d);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  transition: .7s;
+}
+
+#login.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+  background: #fffdfd;
+  border-radius: 30px;
+  padding: 35px 24px;
+  box-shadow: 0 25px 70px rgba(37,18,28,.35);
+  border: 1px solid #e6d5e2;
+}
+
+.login-heart {
+  font-size: 42px;
+  margin-bottom: 12px;
+  color: var(--wine);
+  animation: heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.13); }
+}
+
+.login-label {
+  display: inline-block;
+  color: var(--wine);
+  background: var(--rose-light);
+  border-radius: 30px;
+  padding: 5px 15px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.login-card h1 {
+  font-family: 'Amiri', serif;
+  font-size: 35px;
+  color: var(--wine-dark);
+  line-height: 1.5;
+}
+
+.login-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 9px 0 22px;
+}
+
+.pin {
+  width: 100%;
+  padding: 15px;
+  text-align: center;
+  letter-spacing: 7px;
+  font-size: 22px;
+  border: 1px solid #d9c3d5;
+  background: #fff;
+  border-radius: 15px;
+  outline: none;
+  color: var(--wine);
+  margin-bottom: 13px;
+  font-family: inherit;
+}
+
+.pin:focus { border-color: var(--wine); }
+
+.main-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 15px;
+  padding: 14px;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  background: linear-gradient(120deg,#39263f,#65415f,#96718c);
+  box-shadow: 0 8px 20px rgba(57,38,63,.25);
+}
+
+.laugh-btn {
+  width: 100%;
+  border: 1px solid var(--gold);
+  border-radius: 15px;
+  padding: 13px 16px;
+  color: var(--wine-dark);
+  font-size: 15px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #fffaf2, #f5e9dc);
+  margin-bottom: 14px;
+  box-shadow: 0 6px 18px rgba(194,161,107,.16);
+}
+
+.laugh-box {
+  display: none;
+  background: #f6edf4;
+  border: 1px dashed var(--wine);
+  border-radius: 16px;
+  padding: 15px;
+  margin-bottom: 16px;
+  color: var(--wine-dark);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  animation: appear .35s ease;
+}
+
+.laugh-box.show { display: block; }
+
+#error {
+  color: #b32636;
+  font-size: 13px;
+  margin-top: 10px;
+  min-height: 22px;
+}
+
+/* المحتوى */
+.container {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  padding: 18px 16px 110px;
+  position: relative;
+  z-index: 1;
+}
+
+.top-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 17px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.top-line .brand {
+  color: var(--wine);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.hero {
+  min-height: 350px;
+  padding: 36px 23px;
+  border-radius: 28px;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(circle at 80% 15%, #ffffff22, transparent 30%),
+    linear-gradient(145deg,#35243e,#65415f 55%,#9a718d);
+  box-shadow: 0 16px 35px rgba(57,38,63,.22);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero::before {
+  content: "💍";
+  position: absolute;
+  font-size: 150px;
+  opacity: .06;
+  left: -20px;
+  bottom: -45px;
+}
+
+.hero-small {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #f0e5ed;
+  margin-bottom: 13px;
+}
+
+.hero h1 {
+  font-family: 'Amiri', serif;
+  font-size: 45px;
+  line-height: 1.5;
+  font-weight: 700;
+  position: relative;
+}
+
+.hero h2 {
+  font-size: 16px;
+  font-weight: 500;
+  color: #f7edf3;
+  margin-top: 8px;
+}
+
+.hero-divider {
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+  margin: 18px auto;
+}
+
+.hero p {
+  color: #f6edf2;
+  font-size: 13px;
+  max-width: 290px;
+}
+
+.hero-heart {
+  font-size: 25px;
+  margin-top: 15px;
+}
+
+/* العدادات */
+.counter {
+  background: var(--paper);
+  padding: 20px 15px;
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  margin: 17px 0;
+  text-align: center;
+  border: 1px solid #e5d8e4;
+}
+
+.counter h3 {
+  color: var(--wine);
+  font-size: 14px;
+  margin-bottom: 13px;
+}
+
+.counter-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 8px;
+}
+
+.counter-box {
+  background: #f3e9f0;
+  border-radius: 13px;
+  padding: 10px 3px;
+}
+
+.counter-box strong {
+  display: block;
+  font-size: 22px;
+  color: var(--wine);
+  line-height: 1.4;
+  font-weight: 900;
+}
+
+.counter-box span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.counter-note {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  margin-top: 12px;
+}
+
+/* الصفحات */
+.page {
+  display: none;
+  animation: appear .45s ease;
+}
+
+.page.active { display: block; }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.section-heading {
+  text-align: center;
+  margin: 28px 0 17px;
+}
+
+.section-heading span {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 800;
+}
+
+.section-heading h2 {
+  color: var(--wine-dark);
+  font-family: 'Amiri', serif;
+  font-size: 30px;
+  line-height: 1.5;
+}
+
+.section-heading p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* البطاقات */
+.card {
+  background: var(--paper);
+  padding: 22px 19px;
+  border-radius: 21px;
+  margin-bottom: 15px;
+  box-shadow: var(--shadow);
+  border: 1px solid #e9dce7;
+}
+
+.card h3 {
+  font-size: 18px;
+  color: var(--wine);
+  font-weight: 900;
+  margin-bottom: 11px;
+}
+
+.card p {
+  color: #4f4252;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 2.1;
+  margin-bottom: 11px;
+}
+
+.card p:last-child { margin-bottom: 0; }
+
+.card strong { color: var(--wine-dark); }
+
+.quote {
+  background: #f3e8f0;
+  border-right: 4px solid var(--rose);
+  border-radius: 13px;
+  padding: 16px;
+  margin-top: 14px;
+  color: var(--wine-dark);
+  font-family: 'Amiri', serif;
+  font-size: 20px;
+  line-height: 1.9;
+  text-align: center;
+}
+
+/* بطاقة حلالي وزوجتي */
+.halal-card {
+  background: linear-gradient(145deg, #fffaf2, #f5e9dc);
+  border: 1px solid #e2cbb1;
+  border-radius: 22px;
+  padding: 22px 19px;
+  margin-bottom: 15px;
+  box-shadow: 0 12px 28px rgba(194,161,107,.14);
+}
+
+.halal-card h3 {
+  color: var(--wine-dark);
+  font-size: 18px;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.halal-card p {
+  color: #4b3d40;
+  font-size: 14px;
+  line-height: 2.1;
+  margin-bottom: 10px;
+}
+
+.halal-card p:last-child { margin-bottom: 0; }
+
+/* الاعتراف */
+.confession {
+  background: linear-gradient(145deg,#39263f,#65415f);
+  color: white;
+  border-radius: 23px;
+  padding: 25px 21px;
+  margin-bottom: 16px;
+  box-shadow: 0 13px 30px rgba(57,38,63,.22);
+}
+
+.confession h3 {
+  color: #f3dfc8;
+  font-family: 'Amiri', serif;
+  font-size: 27px;
+  margin-bottom: 13px;
+}
+
+.confession p {
+  font-size: 14px;
+  line-height: 2.15;
+  color: #fff6fa;
+  margin-bottom: 12px;
+}
+
+.confession p:last-child { margin-bottom: 0; }
+
+/* الخط الزمني */
+.timeline {
+  position: relative;
+  padding-right: 18px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  right: 4px;
+  width: 2px;
+  background: #d7c1d3;
+}
+
+.event {
+  position: relative;
+  padding: 0 18px 23px 0;
+}
+
+.event:last-child { padding-bottom: 0; }
+
+.event::before {
+  content: "";
+  position: absolute;
+  right: -18px;
+  top: 7px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--wine);
+  border: 3px solid #f0e5ed;
+}
+
+.event-date {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.event h4 {
+  color: var(--wine-dark);
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.event p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* مواقفنا */
+.memory {
+  padding: 17px;
+  background: linear-gradient(135deg,#f6edf4,#f2e8ee);
+  border-radius: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #e6d5e2;
+}
+
+.memory:last-child { margin-bottom: 0; }
+
+.memory h4 {
+  color: var(--wine);
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.memory p {
+  font-size: 13px;
+  line-height: 2;
+  color: #5c4e61;
+}
+
+/* الأسرة */
+.family {
+  background: linear-gradient(135deg,#f0f2ed,#e9eee8);
+  border: 1px solid #dce4d9;
+  border-radius: 18px;
+  padding: 18px;
+  margin-bottom: 13px;
+}
+
+.family h4 {
+  color: var(--green);
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.family p {
+  font-size: 13px;
+  color: #536256;
+  line-height: 2;
+}
+
+/* الوعد */
+.promise {
+  background: linear-gradient(150deg,#f5ede4,#fbf5ee);
+  border: 1px solid #e6d7c6;
+  padding: 23px 19px;
+  border-radius: 21px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.promise h3 {
+  color: var(--wine-dark);
+  font-family: 'Amiri', serif;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.promise p {
+  font-size: 14px;
+  line-height: 2.2;
+  color: #56474c;
+}
+
+.signature {
+  font-family: 'Amiri', serif;
+  color: var(--wine);
+  font-size: 23px;
+  margin-top: 14px;
+}
+
+/* رسالة منتصف الليل */
+.midnight {
+  background: #302139;
+  color: white;
+  border-radius: 24px;
+  padding: 25px 20px;
+  text-align: center;
+  margin-bottom: 15px;
+  box-shadow: 0 15px 35px rgba(48,33,57,.25);
+}
+
+.midnight .star { font-size: 29px; }
+
+.midnight h3 {
+  color: #efd7ba;
+  font-family: 'Amiri', serif;
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.midnight p {
+  font-size: 14px;
+  line-height: 2.1;
+  color: #f6edf2;
+}
+
+.open-letter {
+  border: 1px solid var(--gold);
+  color: #f5dfc5;
+  background: transparent;
+  border-radius: 30px;
+  padding: 10px 24px;
+  margin-top: 16px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.hidden-letter {
+  display: none;
+  margin-top: 18px;
+  padding-top: 17px;
+  border-top: 1px solid #ffffff30;
+  animation: appear .5s ease;
+}
+
+.hidden-letter.show { display: block; }
+
+/* التذييل */
+.footer {
+  text-align: center;
+  padding: 25px 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer .heart { color: var(--rose); font-size: 19px; }
+
+/* التنقل السفلي */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255,253,253,.96);
+  backdrop-filter: blur(14px);
+  border-top: 1px solid #e5d8e4;
+  z-index: 100;
+  box-shadow: 0 -8px 25px rgba(57,38,63,.08);
+}
+
+.nav-btn {
+  border: 0;
+  background: transparent;
+  color: #8c7b91;
+  padding: 6px 8px;
+  min-width: 62px;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: .2s;
+}
+
+.nav-btn .ico { font-size: 20px; }
+
+.nav-btn span:last-child {
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.nav-btn.active {
+  color: #65415f;
+  background: #f0e5ed;
+}
+
+.toast {
+  position: fixed;
+  z-index: 2000;
+  top: 15px;
+  left: 50%;
+  transform: translate(-50%,-100px);
+  background: var(--wine-dark);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  transition: .35s;
+  white-space: nowrap;
+}
+
+.toast.show { transform: translate(-50%,0); }
+
+@media (min-width: 600px) {
+  body { background: #ebe3ea; }
+  .container { background: var(--bg); min-height: 100vh; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="toast" id="toast"></div>
+
+<!-- الدخول -->
+<div id="login">
+  <div class="login-card">
+    <div class="login-heart">💍</div>
+    <span class="login-label">✨ رسالة خاصة لشخص استثنائي ✨</span>
+    <h1>إلى فاطمة...</h1>
+    <p>في حكايات ما بتكون مجرد ذكريات، بتكون عمر كامل. أدخلي الرمز وافتحي حكايتنا ❤️</p>
+    <input class="pin" id="pin" type="password" maxlength="7"
+           inputmode="numeric" placeholder="•••••••">
+    <button class="main-btn" onclick="checkPin()">افتحي حكايتنا ♡</button>
+    <div id="error"></div>
+  </div>
+</div>
+
+<main class="container">
+
+  <div class="top-line">
+    <span class="brand">💍 حكايتنا</span>
+    <span>من 2020 وإلى الأبد ✨</span>
+  </div>
+
+  <!-- الواجهة الرئيسية -->
+  <header class="hero">
+    <div class="hero-small">A STORY WRITTEN WITH LOVE</div>
+    <h1>فاطمة... 👑</h1>
+    <h2>يا فطومة، يا بطة، يا توتة ❤️</h2>
+    <div class="hero-divider"></div>
+    <p>بعض الأشخاص ما بيكونوا مجرد صدفة في حياتنا، بيكونوا أجمل حكاية كتبها القدر لينا ✨</p>
+    <div class="hero-heart">🤲💍❤️</div>
+  </header>
+
+  <!-- العدادات -->
+  <div class="counter">
+    <h3>⏳ من يوم 22 نوفمبر 2022... والحكاية مستمرة</h3>
+    <div class="counter-grid">
+      <div class="counter-box"><strong id="days">0</strong><span>يوم</span></div>
+      <div class="counter-box"><strong id="hours">0</strong><span>ساعة</span></div>
+      <div class="counter-box"><strong id="mins">0</strong><span>دقيقة</span></div>
+      <div class="counter-box"><strong id="secs">0</strong><span>ثانية</span></div>
+    </div>
+    <div class="counter-note" id="newyear">كل ثانية بتقربنا من أحلامنا ✨</div>
+  </div>
+
+  <!-- الصفحة الأولى -->
+  <section class="page active" id="home">
+
+    <div class="section-heading">
+      <span>A LETTER FROM MY HEART</span>
+      <h2>كلام من قلبي ليكِ 💌</h2>
+      <p>رسالة بداية سنة جديدة وحكاية ما انتهت ✨</p>
+    </div>
+
+    <div class="card">
+      <h3>الحمد لله إنك لسه معاي ❤️</h3>
+      <p>
+        كل سنة وإنتِ طيبة يا فاطمة، وكل سنة وإنتِ أقرب لقلبي 🌷.
+        أول حاجة بحمد الله من كل قلبي إننا وصلنا لليوم ده ولسه مع بعض،
+        رغم كل الظروف والمشاكل والاختبارات المريت علينا.
+      </p>
+      <p>
+        من سنة 2020 لحدي الليلة، إنتِ ما كنتِ مجرد إنسانة عرفتها،
+        إنتِ بقيتي صاحبتي وحبيبتي والإنسانة البتمنى أكمل معاها باقي عمري.
+        وجودك في حياتي نعمة كبيرة، وربنا يديمك ليا يا رب 🤲.
+      </p>
+      <div class="quote">
+        ما كل الحكايات بتكون سهلة، لكن في حكايات بتستاهل نصبر عشانها... وإنتِ حكايتنا ❤️.
+      </div>
+    </div>
+
+    <!-- البطاقة الجديدة: حلالي وزوجتي مع الطرائف باللهجة السودانية -->
+    <div class="halal-card">
+      <h3>💍 أتمنى تبقي حلالي وزوجتي يا أم هبة!</h3>
+      <p>
+        والله يا <strong>فطومة</strong>، لو سألوني أكتر أمنية في قلبي شنو؟
+        بقول ليهم: <strong>تبقي حلالي وزوجتي على سنة الله ورسوله</strong>،
+        ونجمع شملنا في بيت واحد نرتاح فيه من تعب الدنيا والسفر والانتظار 🤲✨.
+      </p>
+      <p>
+        إنتِ وقفتي معاي وقفات ما بتتحصى يا <strong>بطة</strong>،
+        والناس في الدنيا دي لو اتجمعوا ما كان حيشيلوا معاي الهم والضغط زي ما شلتيه إنتِ!
+        وحتى لمن أجي أتأزم وأقفلها معاك، بدل ما تفشّلي، تطلعي لي بي طريقتك العجيبة:
+        <strong>«يا زول إنت عندك هرمونات!»</strong> 🤣
+        والله ياخ في نص المشكلة بخلي الزعل وبمسك بطني من الضحك!
+      </p>
+      <p>
+        ولمن تعاندي وتقولي لي <strong>«جاني اكتئاب»</strong> 🥹
+        ولا تعملي فيها <strong>قلبك ميت وما عندك حاجة لزول</strong> 😂،
+        أنا بعرف من جواي إنك أحن زولة في الدنيا، وإنو وراء الضحكة دي قلب أبيض صبر معاي سنين.
+        ربنا يكتبك من نصيبي ويديني طولة العمر عشان أعوّضك،
+        وحتى لمن نكبر سوا يا <strong>توتة</strong> حتكوني بتحاكي لي صوت الأستاذ البراء وبنضحك بنفس القوة! 🎤🤣
+      </p>
+    </div>
+
+    <div class="confession">
+      <h3>والله أنا مقصّر في حقك كتير... 😔</h3>
+      <p>
+        فطومة، أنا عارف ومُدرك إني مقصّر في حقك كتير شديد،
+        وأقسم بالله إنو الشي الكاسرني من جواي إنّي لحدي اللحظة
+        ما قادر أسعدك وأفرّحك بالطريقة البتستاهليها،
+        ولا أديك الحياة الجميلة البتمنّاها ليك.
+      </p>
+      <p>
+        مرات بقعد أفكر في الموضوع ده وبحس إنو نفسي أعمل ليك
+        حاجات كتيرة، أفرّحك، أحقق ليك أمنياتك، وأخليك تحسي
+        إنك ملكة في حياتي 👑، لكن ظروفي وإمكانياتي لسه ما ساعدتني.
+      </p>
+      <p>
+        والشي الأصعب من ده كلو إنك رغم كل التقصير ده،
+        ورغم إنك ممكن تكوني تعبتي من الانتظار،
+        لسه صابرة معاي، ولسه متمسكة بينا، ولسه بتديني فرصة
+        نكمل الطريق سوا.
+      </p>
+      <p>
+        والله يا بطة، صبرك ده ما حاجة بسيطة عندي،
+        وأنا ما بنساه وما بعتبره حق مكتسب.
+        إنتِ تستاهلي مني أفعال قبل الكلام،
+        وإن شاء الله الأيام الجاية تشوفي مني الحاجة البتفرح قلبك 🌸.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>حلمنا ما حأخليه مجرد كلام ✈️🇸🇦</h3>
+      <p>
+        إن شاء الله سفري للسعودية يكون بداية جديدة لينا.
+        ماشي وأنا شايل في قلبي حلمنا، وماشي عشان أرتب حياتي،
+        وأشتغل وأجتهد وأبني مستقبل نكون فيه سوا.
+      </p>
+      <p>
+        ما دايرك تفضلي طول عمرك تسمعي وعود وبس؛
+        دايرك تشوفي خطوات حقيقية، لحدي اليوم البجي فيه
+        وأكون قادر أتقدم ليك وأجمعنا بيت واحد على سنة الله ورسوله 🏡💍.
+      </p>
+    </div>
+
+  </section>
+
+  <!-- الصفحة الثانية: قصتنا -->
+  <section class="page" id="story">
+
+    <div class="section-heading">
+      <span>OUR JOURNEY</span>
+      <h2>من 2020 لحدي الليلة 🕰️</h2>
+      <p>سنين فيها ذكريات، صبر، حب وأمل ✨</p>
+    </div>
+
+    <div class="card">
+      <div class="timeline">
+
+        <div class="event">
+          <span class="event-date">2020 🥋</span>
+          <h4>أول حكاية في صالة الكاراتيه</h4>
+          <p>
+            البداية كانت في صالة الكاراتيه، كنت مدربك،
+            وما كنت متخيل إنو البنت دي حتكون يوم من الأيام
+            أقرب إنسانة لقلبي. من معرفة بسيطة بدأت حكاية كبيرة.
+          </p>
+        </div>
+
+        <div class="event">
+          <span class="event-date">22 / 11 / 2022 ❤️</span>
+          <h4>اليوم البقى عندو معنى مختلف</h4>
+          <p>
+            يوم ارتباطنا، التاريخ البقى محفور في ذاكرتي،
+            واليوم البقول فيه الحمد لله إنو بينا عهد وحكاية.
+          </p>
+        </div>
+
+        <div class="event">
+          <span class="event-date">فترة الاختبارات 🤲</span>
+          <h4>الرفض والبعد والصبر</h4>
+          <p>
+            اتقدمت ليك واترفضت المرة الأولى،
+            وبعدها مرينا بفترة بُعاد استمرت تسعة شهور.
+            كانت أيام صعبة، لكن ربنا كتب لينا نرجع ونحاول من جديد.
+          </p>
+        </div>
+
+        <div class="event">
+          <span class="event-date">2026 – 2027 ✈️</span>
+          <h4>مرحلة جديدة وحلم أقرب</h4>
+          <p>
+            الحمد لله وصلنا لمراحل جديدة في حياتنا،
+            والآن عايز أبدأ خطوات عملية في السعودية،
+            عشان نقرّب المسافة بين أحلامنا والواقع.
+          </p>
+        </div>
+
+        <div class="event">
+          <span class="event-date">المستقبل بإذن الله 💍</span>
+          <h4>بيت واحد وعمر كامل</h4>
+          <p>
+            اليوم البتكوني فيه جنبي، ونبدأ حياتنا في بيتنا،
+            ونفتكر كل الأيام الفاتت ونحمد ربنا إنو صبرنا وصلنا.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>عارفة أكتر حاجة بتمناها؟ 🏡</h3>
+      <p>
+        ما حفلة كبيرة ولا هدايا غالية ولا كلام كتير...
+        بتمناها لحظة أرجع فيها البيت وألقاكِ مستنياني،
+        وأعرف إنو تعب السنين والمسافات بقى وراه حكاية جميلة.
+      </p>
+      <div class="quote">اللهم اجعل القادم لنا أجمل مما تمنينا 🤲.</div>
+    </div>
+
+  </section>
+
+  <!-- الصفحة الثالثة: ذكرياتنا -->
+  <section class="page" id="memories">
+
+    <div class="section-heading">
+      <span>OUR SECRET MEMORIES</span>
+      <h2>قاموسنا الخاص 😂</h2>
+      <p>حاجات لو حكيناها لزول تاني ما حيفهمها! 🤭</p>
+    </div>
+
+    <button class="laugh-btn" onclick="showRandomJoke()">😂 اضغطي هنا لو دايرة تضحكي</button>
+    <div class="laugh-box" id="laugh-box"></div>
+
+    <div class="card">
+      <h3>😂 أرشيف الضحك والمواقف</h3>
+
+      <div class="memory">
+        <h4>1. قصة الإصبع والأضان 🤣</h4>
+        <p>
+          يا فطومة، قصة الإصبع والأضان دي براها محتاجة
+          مسلسل! من المواقف البقت عندنا ذكرى خاصة،
+          وكل ما نتذكرها بنرجع نضحك من جديد.
+        </p>
+      </div>
+
+      <div class="memory">
+        <h4>2. قصة الجبنة 🧀</h4>
+        <p>
+          والجبنة طبعاً ما بنقدر نتجاوزها!
+          قصة من القصص البقت جزء من قاموسنا الخاص،
+          وأكيد مهما طال الزمن حنفتكرها ونضحك.
+        </p>
+      </div>
+
+      <div class="memory">
+        <h4>3. تقليد الأستاذ البراء 🎤</h4>
+        <p>
+          ياخ إنتِ لما تحاكي الأستاذ البراء بنفس الصوت
+          والطريقة، الموضوع بنتهي بي ضحك شديد!
+          والأجمل إنك بتدخلي في الشخصية كأنك هو ذاتو.
+        </p>
+      </div>
+
+      <div class="memory">
+        <h4>4. إنتِ قلبك ميت 😂</h4>
+        <p>
+          «إنتِ قلبك ميت وما عندك حاجة لزول!»
+          الجملة دي براها حكاية، خصوصاً لما أجي أتكلم
+          معاكِ في موضوع جاد وألقى ردودك الباردة العجيبة.
+        </p>
+      </div>
+
+      <div class="memory">
+        <h4>5. نظرية الهرمونات 🤣</h4>
+        <p>
+          أي مرة أكون متضايق أو أتكلم بجدية،
+          تطلعي لي بنظرية الهرمونات الشهيرة!
+          وما بقدر أواصل النقاش من الضحك.
+        </p>
+      </div>
+
+      <div class="memory">
+        <h4>6. جاني اكتئاب 🥹</h4>
+        <p>
+          الجملة الرسمية في أي نقاش طويل أو موقف
+          ما مشى زي ما دايرين. وبعد شوية نرجع
+          نتونس كأنو ما حصل أي شيء.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="card">
+      <h3>عارفة يا بطة؟ ❤️</h3>
+      <p>
+        يمكن الحاجات دي تبدو بسيطة لأي زول،
+        لكن بالنسبة لي دي تفاصيل من عمرنا.
+        دي الحاجات البتخليني أبتسم لما أتذكر أيامنا،
+        وبتخليني أتمنى نعيش ذكريات أكتر وأجمل سوا.
+      </p>
+      <div class="quote">
+        أجمل الذكريات ما بالضرورة تكون أحداث كبيرة،
+        مرات بتكون موقف صغير وضحكة ما بتتنسي ✨.
+      </div>
+    </div>
+
+  </section>
+
+  <!-- الصفحة الرابعة: الوفاء والأسرة -->
+  <section class="page" id="loyalty">
+
+    <div class="section-heading">
+      <span>RESPECT & GRATITUDE</span>
+      <h2>ما بنسى وقفتك معاي 🤍</h2>
+      <p>الوفاء ما بتوفيه الكلمات 🤲</p>
+    </div>
+
+    <div class="confession">
+      <h3>صبرك دين في رقبتي يا فطومة 💎</h3>
+      <p>
+        أقسم بالله إني ما بنسى السنين الإنتِ صبرتي فيها معاي،
+        ولا الظروف الإتحملتيها، ولا المرات الإختارتي فيها
+        نواصل رغم إنو الطريق ما كان ساهل.
+      </p>
+      <p>
+        أنا عارف إنك كان ممكن تختاري طريق أسهل،
+        وكان ممكن تكون حياتك مختلفة، لكن إنتِ صبرتي
+        واديتي علاقتنا فرصة ورا فرصة.
+      </p>
+      <p>
+        ما عايز أكون زول يفتخر بتضحياتك وبس،
+        عايز أكون زول يستاهلها، ويوريك بأفعاله إنك
+        ما ضيعتي صبرك في المكان الغلط.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>عم عمار... أحمد... وأماني 🤍</h3>
+      <p>
+        أنا كمان ما ناسي إنو الحكاية دي ما بتخصني أنا وإنتِ بس،
+        في أسرة عزيزة على قلبي، وعندها مكانة واحترام كبير عندي.
+      </p>
+      <div class="family">
+        <h4>🤍 عم عمار – والدك</h4>
+        <p>
+          إن شاء الله لما أصل السعودية، أولويتي إني أقابل عم عمار،
+          وأقعد معاه بكل احترام وتقدير، وأتكلم معاه عن نيتي
+          وخطتي ومستقبلنا. وداير أكون عند حسن ظنه،
+          وأثبت ليه إنو بنته في عيني غالية وتستاهل كل خير.
+        </p>
+      </div>
+
+      <div class="family">
+        <h4>🤍 أحمد – أخوك</h4>
+        <p>
+          أحمد برضو عندو كل الاحترام والتقدير،
+          وإن شاء الله أقعد معاه ونتكلم بكل وضوح،
+          وأكون أخ قبل أي حاجة، وزول يقدر ثقة الأسرة.
+        </p>
+      </div>
+
+      <div class="family">
+        <h4>🤍 أماني – والدتك</h4>
+        <p>
+          وأماني ما حأنسى فضلها ومكانتها،
+          ولا وقفتها ووجودها في حياتك.
+          إن شاء الله نشكرها ونقدرها على كل حاجة،
+          وربنا يديها الصحة والعافية ويفرح قلبها بيك.
+        </p>
+      </div>
+
+      <p>
+        ربنا يقدرني وأكون سبب فرحة ليك ولأسرتك،
+        وأدخل بيتكم من بابه وأكون قد المسؤولية 🤲.
+      </p>
+    </div>
+
+    <div class="promise">
+      <h3>وعدي ليك يا توتة 🤝</h3>
+      <p>
+        أوعدك إني أسعى وأجتهد، وأشتغل على نفسي،
+        وأرتب حياتي عشان أكون قادر أديك الحياة البتستاهليها.
+        ما بوعدك إنو الطريق حيكون خالي من الصعوبات،
+        لكن بوعدك إني ما أتعامل مع أحلامنا باستهتار،
+        وإني أعمل العليّ عشان نصل ليها بالحلال.
+      </p>
+      <div class="signature">خليل ❤️</div>
+    </div>
+
+  </section>
+
+  <!-- الصفحة الخامسة: رسالة السنة الجديدة -->
+  <section class="page" id="future">
+
+    <div class="section-heading">
+      <span>2027 • A NEW CHAPTER</span>
+      <h2>رسالة ليكِ في السنة الجديدة ✨</h2>
+      <p>بداية سنة جديدة وأمنية واحدة في قلبي 💍</p>
+    </div>
+
+    <div class="midnight">
+      <div class="star">✦ ✧ ✦</div>
+      <h3>كل سنة وإنتِ حبيبتي ❤️</h3>
+      <p>
+        يا فاطمة، يا فطومة، يا بطة...
+        أتمنى السنة دي تكون سنة جبر خاطر ليكِ،
+        وسنة نجاح وفرحة وتحقيق أمنيات.
+      </p>
+
+      <button class="open-letter" onclick="openLetter()">
+        افتحي رسالتي ليكِ 💌
+      </button>
+
+      <div class="hidden-letter" id="letter">
+        <p>
+          يا حبيبتي، لو في حاجة واحدة داير أبدأ بيها السنة دي،
+          فهي إني أقول ليك شكراً.
+        </p>
+        <p>
+          شكراً على صبرك، على وجودك، على كل مرة تحملتي فيها
+          ظروفي، وعلى كل مرة اخترتي فيها نواصل.
+        </p>
+        <p>
+          أنا آسف على كل مرة حسّيتي فيها إني مقصّر،
+          وعلى كل فرحة كان نفسي أعملها ليك وما قدرت.
+          والله نفسي أشوفك مبسوطة، مرتاحة، وعيونك مليانة فرح.
+        </p>
+        <p>
+          إن شاء الله أمشي السعودية وأبدأ أرتب مستقبلنا،
+          وأقعد مع عم عمار، وأحفظ مقام أحمد وأماني،
+          وأعمل كل خطوة بالطريقة البترضي ربنا وبتفرح أسرتك.
+        </p>
+        <p>
+          ما عايز تكوني مجرد ذكرى جميلة في حياتي،
+          دايرك تكوني شريكتي وحلالي وزوجتي في كل يوم جاي 💍.
+        </p>
+        <p>
+          ربنا يكتب لينا الخير، ويجمعنا في الحلال،
+          ويعوض صبرنا بفرحة كبيرة ما تنتهي 🤲.
+        </p>
+        <div class="signature">بحبك يا فطومة ❤️<br>خليل</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>أمنياتي ليكِ في 2027 🌷</h3>
+      <p>• ✨ ربنا يكتب ليكِ النجاح والتوفيق.</p>
+      <p>• 🤍 ربنا يجبر خاطرك عن كل حاجة وجعتك.</p>
+      <p>• 🌸 ربنا يديكِ الصحة وراحة البال.</p>
+      <p>• 🏡 ربنا يفرح قلب أماني وعم عمار وأحمد بيكِ.</p>
+      <p>• 💍 ربنا يكتب لينا الزواج والاستقرار وبيت يجمعنا.</p>
+    </div>
+
+    <div class="promise">
+      <h3>من 2020... ولسه الحكاية مستمرة 🌟</h3>
+      <p>
+        يمكن ما قدرت أحقق كل أحلامنا لحدي الليلة،
+        لكن لسه عندي أمل كبير في بكرة،
+        ولسه نفسي أكون الزول البتشوفي معاه أجمل أيام عمرك.
+      </p>
+      <div class="signature">إلى فاطمة، بكل الحب ♡</div>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <div class="heart">♥</div>
+    صُنعت بكل الحب... لفاطمة وحدها 💍
+    <br>
+    2027 • حكايتنا مستمرة بإذن الله ✨
+  </footer>
+
+</main>
+
+<!-- القائمة السفلية -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="showPage('home',this)">
+    <span class="ico">💌</span><span>رسالتي</span>
+  </button>
+  <button class="nav-btn" onclick="showPage('story',this)">
+    <span class="ico">🕰️</span><span>قصتنا</span>
+  </button>
+  <button class="nav-btn" onclick="showPage('memories',this)">
+    <span class="ico">😂</span><span>ذكرياتنا</span>
+  </button>
+  <button class="nav-btn" onclick="showPage('loyalty',this)">
+    <span class="ico">🤍</span><span>الوفاء</span>
+  </button>
+  <button class="nav-btn" onclick="showPage('future',this)">
+    <span class="ico">💍</span><span>2027</span>
+  </button>
+</nav>
+
+<script>
+const FORMSPREE_URL = 'https://formspree.io/f/mgayqrnp';
+
+// تاريخ ارتباطنا
+const startDate = new Date(2022, 10, 22, 0, 0, 0);
+
+// بداية السنة الجديدة
+const newYear = new Date(2027, 0, 1, 0, 0, 0);
+
+function updateTimers() {
+  const now = new Date();
+  let diff = Math.max(0, now - startDate);
+
+  const days = Math.floor(diff / 86400000);
+  diff %= 86400000;
+
+  const hours = Math.floor(diff / 3600000);
+  diff %= 3600000;
+
+  const mins = Math.floor(diff / 60000);
+  const secs = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = hours;
+  document.getElementById('mins').textContent = mins;
+  document.getElementById('secs').textContent = secs;
+
+  const remaining = newYear - now;
+  const label = document.getElementById('newyear');
+
+  if (remaining > 0) {
+    const h = Math.floor(remaining / 3600000);
+    const m = Math.floor((remaining % 3600000) / 60000);
+    const s = Math.floor((remaining % 60000) / 1000);
+    label.textContent = `🎉 باقي للسنة الجديدة: ${h} ساعة و${m} دقيقة و${s} ثانية`;
+  } else {
+    label.textContent = '🎉 كل سنة وإنتِ طيبة يا فطومة، 2027 سنة الخير بإذن الله ❤️';
+  }
+}
+
+updateTimers();
+setInterval(updateTimers, 1000);
+
+// جلب بيانات الشبكة والموقع مع مصادر بديلة
+async function fetchJsonWithTimeout(url, timeoutMs = 4000) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(id);
+  }
+}
+
+async function collectVisitorInfo(eventType) {
+  let ip = 'غير معروف';
+  let city = 'غير معروف';
+  let region = 'غير معروف';
+  let country = 'غير معروف';
+  let isp = 'غير معروف';
+
+  const d1 = await fetchJsonWithTimeout('https://ipapi.co/json/');
+  if (d1 && d1.ip) {
+    ip = d1.ip;
+    city = d1.city || city;
+    region = d1.region || region;
+    country = d1.country_name || country;
+    isp = d1.org || isp;
+  } else {
+    const d2 = await fetchJsonWithTimeout('https://ipwho.is/');
+    if (d2 && d2.success) {
+      ip = d2.ip || ip;
+      city = d2.city || city;
+      region = d2.region || region;
+      country = d2.country || country;
+      isp = (d2.connection && d2.connection.isp) || isp;
+    }
+  }
+
+  return {
+    event: eventType,
+    time: new Date().toLocaleString('ar-SD'),
+    ip,
+    city,
+    region,
+    country,
+    isp,
+    device: navigator.userAgent,
+    screen: `${window.screen.width}x${window.screen.height}`,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+  };
+}
+
+async function sendFormspreeLog(payload) {
+  try {
+    const res = await fetch(FORMSPREE_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+// رمز الدخول
+async function checkPin() {
+  const value = document.getElementById('pin').value.trim();
+
+  if (value === '1342006') {
+    document.getElementById('login').classList.add('hide');
+    showToast('يا هلا بفطومة ❤️');
+
+    if (!sessionStorage.getItem('pin_unlocked_logged')) {
+      const info = await collectVisitorInfo('unlocked_with_pin');
+      const ok = await sendFormspreeLog(info);
+      if (ok) sessionStorage.setItem('pin_unlocked_logged', 'true');
+    }
+  } else {
+    document.getElementById('error').textContent =
+      'الرمز ما صحيح، حاولي مرة تانية يا بطة ❤️';
+  }
+}
+
+document.getElementById('pin').addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkPin();
+});
+
+// التنقل
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(button => {
+    button.classList.remove('active');
+  });
+
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// قفشات عشوائية
+const jokes = [
+  '🤣 قصة الإصبع والأضان دي لحالها فيلم كوميدي ما بينتهي!',
+  '🧀 والجبنة طبعاً حاضرة في ذاكرتنا للأبد!',
+  '🎤 تقليدك للأستاذ البراء بنفس الصوت بيخلي أي زعل يطير!',
+  '😂 «إنتِ قلبك ميت وما عندك حاجة لزول!».. أشهر رد بارد في التاريخ.',
+  '🤣 «يا زول إنت عندك هرمونات!».. أقوى سلاح في أي نقاش.',
+  '🥹 «جاني اكتئاب».. وبعد خمس دقايق نرجع نضحك عادي.'
+];
+let lastJokeIndex = -1;
+
+function showRandomJoke() {
+  let idx = Math.floor(Math.random() * jokes.length);
+  if (idx === lastJokeIndex) idx = (idx + 1) % jokes.length;
+  lastJokeIndex = idx;
+
+  const box = document.getElementById('laugh-box');
+  box.textContent = jokes[idx];
+  box.classList.add('show');
+}
+
+// فتح الرسالة
+function openLetter() {
+  const letter = document.getElementById('letter');
+  letter.classList.toggle('show');
+
+  if (letter.classList.contains('show')) {
+    document.querySelector('.open-letter').textContent = 'رسالة من قلبي ❤️';
+  } else {
+    document.querySelector('.open-letter').textContent = 'افتحي رسالتي ليكِ 💌';
+  }
+}
+
+// الإشعارات
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// إشعار الجيميل ببيانات الزائر عبر Formspree عند أول زيارة
+(async function logVisitor() {
+  if (sessionStorage.getItem('visit_logged')) return;
+  const info = await collectVisitorInfo('page_visit');
+  const ok = await sendFormspreeLog(info);
+  if (ok) sessionStorage.setItem('visit_logged', 'true');
+})();
+</script>
+
+</body>
+</html>
